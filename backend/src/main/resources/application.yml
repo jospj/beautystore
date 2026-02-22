@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: beautystore-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/beautystore}
+    username: ${DB_USERNAME:beautystore}
+    password: ${DB_PASSWORD:beautystore}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+providers:
+  whatsapp: ${WHATSAPP_PROVIDER:meta}
+  email: ${EMAIL_PROVIDER:smtp}
+  reviews: ${REVIEWS_PROVIDER:google}
+
+security:
+  jwt:
+    # base64 encoded 32-byte key for HS256
+    secret: ${JWT_SECRET:ZmFrZS1iZWF1dHktc3RvcmUtand0LXNlY3JldC0zMi1ieXRlLQ==}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+
+app:
+  bootstrap:
+    admin:
+      tenant-id: ${BOOTSTRAP_ADMIN_TENANT_ID:demo-salon}
+      email: ${BOOTSTRAP_ADMIN_EMAIL:admin@beautystore.local}
+      password: ${BOOTSTRAP_ADMIN_PASSWORD:admin123}
